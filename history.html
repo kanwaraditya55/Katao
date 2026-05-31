@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client History - LuxeLocks Salon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #fff8f2;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 200px 1fr 200px;
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .ad-space {
+            background: #ffe5d3;
+            height: 600px;
+            border-radius: 15px;
+            padding: 1rem;
+            text-align: center;
+            color: #FF6B35;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 0 20px rgba(255, 107, 53, 0.1);
+        }
+
+        .section-header {
+            color: #FF6B35;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #FF6B35;
+        }
+
+        .booking-card {
+            background: #fff8f2;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .booking-date {
+            text-align: center;
+            background: #FF6B35;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .badge {
+            background: #FF6B35;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        .btn-orange {
+            background: #FF6B35;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-orange:hover {
+            background: #E65C00;
+        }
+
+        .newsletter-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: #fff3e6;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .newsletter-input {
+            padding: 0.8rem;
+            border: 2px solid #FF6B35;
+            border-radius: 25px;
+            width: 300px;
+        }
+
+        .confirmation-message {
+            display: none;
+            color: #FF6B35;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            .ad-space {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="ad-space">
+            <h3>Special Offer!</h3>
+            <div class="ad-content">
+                <img src="https://via.placeholder.com/150x200/FF6B35/fff?text=50%25+Off" 
+                     style="border-radius: 10px; margin: 1rem 0;">
+                <p>Book 3 treatments get 50% off!</p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <h1 class="section-header">Booking History</h1>
+            
+            <div class="history-section">
+                <div class="booking-card">
+                    <div class="booking-date">
+                        <div>15</div>
+                        <div>OCT</div>
+                        <div>2023</div>
+                    </div>
+                    <div>
+                        <h3>Hair Coloring Service</h3>
+                        <p>Stylist: Sarah Johnson</p>
+                        <span class="badge">Completed</span>
+                        <button class="btn-orange leave-review" style="margin-left: 1rem;">Leave Review</button>
+                    </div>
+                </div>
+
+                <div class="booking-card">
+                    <div class="booking-date">
+                        <div>10</div>
+                        <div>OCT</div>
+                        <div>2023</div>
+                    </div>
+                    <div>
+                        <h3>Premium Haircut</h3>
+                        <p>Stylist: Michael Chen</p>
+                        <span class="badge">Completed</span>
+                        <button class="btn-orange book-again" style="margin-left: 1rem;">Book Again</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newsletter-section">
+                <h2>Stay Updated with Our Latest Offers!</h2>
+                <p>Subscribe to our newsletter for exclusive deals and styling tips</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" 
+                           class="newsletter-input" 
+                           placeholder="Enter your email"
+                           required>
+                    <button type="submit" class="btn-orange">Subscribe</button>
+                </form>
+                <div class="confirmation-message" id="confirmationMessage">
+                    Thank you for subscribing! 🎉
+                </div>
+            </div>
+        </div>
+
+        <div class="ad-space">
+            <h3>New Product!</h3>
+            <div class="ad-content">
+                <img src="https://via.placeholder.com/150x200/FF6B35/fff?text=Hair+Serum" 
+                     style="border-radius: 10px; margin: 1rem 0;">
+                <p>Try our new hydrating serum!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Newsletter Form Handling
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.querySelector('.newsletter-input').value;
+            
+            // Here you would typically send to backend
+            document.getElementById('confirmationMessage').style.display = 'block';
+            this.reset();
+            
+            setTimeout(() => {
+                document.getElementById('confirmationMessage').style.display = 'none';
+            }, 3000);
+        });
+
+        // Review Button Handling
+        document.querySelectorAll('.leave-review').forEach(button => {
+            button.addEventListener('click', () => {
+                const service = button.closest('.booking-card').querySelector('h3').textContent;
+                alert(`Review form for "${service}" would open here`);
+            });
+        });
+
+        // Book Again Handling
+        document.querySelectorAll('.book-again').forEach(button => {
+            button.addEventListener('click', () => {
+                const service = button.closest('.booking-card').querySelector('h3').textContent;
+                alert(`Redirecting to booking page for "${service}"`);
+                // window.location.href = '/booking-page';
+            });
+        });
+    </script>
+</body>
+</html>

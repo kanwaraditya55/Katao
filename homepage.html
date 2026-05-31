@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कटाओ - Modern Hair Salon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/jpg" href="icon.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles if needed */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Simple animation for sections */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="flex items-center space-x-3 text-3xl font-bold text-orange-600">
+            <img src="icon.jpg" alt="Logo" class="w-12.5 h-12 mt-2" />
+            <span>कटाओ</span>
+            </a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#home" class="text-gray-600 hover:text-orange-500 transition duration-300">Home</a>
+                <a href="#services" class="text-gray-600 hover:text-orange-500 transition duration-300">Services</a>
+                <a href="#about" class="text-gray-600 hover:text-orange-500 transition duration-300">About</a>
+                <a href="#gallery" class="text-gray-600 hover:text-orange-500 transition duration-300">Gallery</a>
+                <a href="#contact" class="text-gray-600 hover:text-orange-500 transition duration-300">Contact</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-600 focus:outline-none" title="Toggle Mobile Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="md:hidden hidden bg-white py-2">
+            <a href="#home" class="block px-6 py-2 text-gray-600 hover:bg-orange-50 hover:text-orange-500 transition duration-300">Home</a>
+            <a href="#services" class="block px-6 py-2 text-gray-600 hover:bg-orange-50 hover:text-orange-500 transition duration-300">Services</a>
+            <a href="#about" class="block px-6 py-2 text-gray-600 hover:bg-orange-50 hover:text-orange-500 transition duration-300">About</a>
+            <a href="#gallery" class="block px-6 py-2 text-gray-600 hover:bg-orange-50 hover:text-orange-500 transition duration-300">Gallery</a>
+            <a href="#contact" class="block px-6 py-2 text-gray-600 hover:bg-orange-50 hover:text-orange-500 transition duration-300">Contact</a>
+        </div>
+    </header>
+
+    <main>
+       <section id="home" class="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-white overflow-hidden">
+    <video autoplay muted loop playsInline webkit-playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+        <source src="katao.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <div class="absolute inset-0 bg-black bg-opacity-40 z-0"></div>
+    <div class="relative z-10 text-center p-6">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg">Welcome to कटाओ</h1>
+        <p class="text-lg md:text-2xl mb-8 drop-shadow-md">Your destination for modern style and expert care.</p>
+        <a href="salonoptions.html" class="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 px-8 rounded-lg text-lg transition duration-300 shadow-lg">
+            Book Your Appointment
+        </a>
+    </div>
+</section>
+
+
+<section id="services" class="py-16 md:py-24 bg-white fade-in-section">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4 text-orange-600">Our Services</h2>
+      <p class="text-gray-600 mb-12 max-w-2xl mx-auto">From classic cuts to the latest trends, we offer a full range of hair services.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Haircuts & Styling -->
+        <div onclick="openModal('modalCut')" class="cursor-pointer bg-gray-50 p-8 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+          <img src="https://placehold.co/100x100/fed7aa/ea580c?text=Cut" alt="Haircut Icon" class="mx-auto mb-4 rounded-full">
+          <h3 class="text-xl font-semibold mb-2 text-gray-800">Haircuts & Styling</h3>
+          <p class="text-gray-600">Precision cuts and beautiful styling for men, women, and children.</p>
+        </div>
+  
+        <!-- Hair Coloring -->
+        <div onclick="openModal('modalColor')" class="cursor-pointer bg-gray-50 p-8 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+          <img src="https://placehold.co/100x100/fed7aa/ea580c?text=Color" alt="Hair Color Icon" class="mx-auto mb-4 rounded-full">
+          <h3 class="text-xl font-semibold mb-2 text-gray-800">Hair Coloring</h3>
+          <p class="text-gray-600">Expert color services including highlights, balayage, and full color.</p>
+        </div>
+  
+        <!-- Treatments -->
+        <div onclick="openModal('modalTreat')" class="cursor-pointer bg-gray-50 p-8 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+          <img src="https://placehold.co/100x100/fed7aa/ea580c?text=Treat" alt="Hair Treatment Icon" class="mx-auto mb-4 rounded-full">
+          <h3 class="text-xl font-semibold mb-2 text-gray-800">Treatments</h3>
+          <p class="text-gray-600">Revitalizing treatments to nourish and restore your hair's health.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Modals -->
+  <div id="modalCut" class="hidden fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center">
+    <div class="bg-white p-6 rounded-lg max-w-md w-full relative">
+      <button onclick="closeModal('modalCut')" class="absolute top-2 right-2 text-gray-500 hover:text-red-500 text-2xl">&times;</button>
+      <img src="https://placehold.co/400x200?text=Haircut+Image" alt="Haircut Example" class="mb-4 rounded">
+      <h3 class="text-xl font-semibold mb-2 text-gray-800">Haircuts & Styling</h3>
+      <ul class="text-gray-600 text-left list-disc list-inside">
+        <li>Men’s and Women’s Haircuts</li>
+        <li>Kids’ Haircuts</li>
+        <li>Blow Dry & Styling</li>
+        <li>Updos & Special Occasion Styles</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div id="modalColor" class="hidden fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center">
+    <div class="bg-white p-6 rounded-lg max-w-md w-full relative">
+      <button onclick="closeModal('modalColor')" class="absolute top-2 right-2 text-gray-500 hover:text-red-500 text-2xl">&times;</button>
+      <img src="https://placehold.co/400x200?text=Color+Image" alt="Color Example" class="mb-4 rounded">
+      <h3 class="text-xl font-semibold mb-2 text-gray-800">Hair Coloring</h3>
+      <ul class="text-gray-600 text-left list-disc list-inside">
+        <li>Root Touch-Up</li>
+        <li>Full Color</li>
+        <li>Highlights & Lowlights</li>
+        <li>Balayage & Ombre</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div id="modalTreat" class="hidden fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center">
+    <div class="bg-white p-6 rounded-lg max-w-md w-full relative">
+      <button onclick="closeModal('modalTreat')" class="absolute top-2 right-2 text-gray-500 hover:text-red-500 text-2xl">&times;</button>
+      <img src="https://placehold.co/400x200?text=Treatment+Image" alt="Treatment Example" class="mb-4 rounded">
+      <h3 class="text-xl font-semibold mb-2 text-gray-800">Treatments</h3>
+      <ul class="text-gray-600 text-left list-disc list-inside">
+        <li>Deep Conditioning</li>
+        <li>Keratin Smoothing</li>
+        <li>Scalp Therapy</li>
+        <li>Hair Repair Masks</li>
+      </ul>
+    </div>
+  </div>
+
+        <section id="about" class="py-16 md:py-24 bg-orange-50 fade-in-section">
+            <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                     <img src="32069.png" alt="Modern Hair Trimmer" height="10" class="rounded-lg shadow-lg w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x400/fb923c/ffffff?text=Trimmer+Image'; this.onerror=null;">
+                </div>
+                <div class="md:w-1/2 text-center md:text-left">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-orange-600">About कटाओ</h2>
+                    <p class="text-gray-700 mb-4 leading-relaxed">कटाओ is more than just a salon; it's a space where style meets comfort. Founded with a passion for hair artistry, our team is dedicated to providing personalized services in a welcoming, modern environment.</p>
+                    <p class="text-gray-700 leading-relaxed">We believe in continuous learning to stay updated with the latest techniques and trends, ensuring you always leave feeling confident and refreshed.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="py-16 md:py-24 bg-white fade-in-section">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-12 text-orange-600">Our Work</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <div class="overflow-hidden rounded-lg shadow-md aspect-square">
+                        <img src="WhatsApp Image 2025-05-12 at 19.28.01.jpeg" alt="Gallery Image 1" class="w-full h-full object-cover hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/400x400/fed7aa/ea580c?text=Style+1'; this.onerror=null;">
+                    </div>
+                    <div class="overflow-hidden rounded-lg shadow-md aspect-square">
+                        <img src="WhatsApp Image 2025-05-12 at 19.28.00.jpeg" alt="Gallery Image 2" class="w-full h-full object-cover hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/400x400/fb923c/ffffff?text=Style+2'; this.onerror=null;">
+                    </div>
+                     <div class="overflow-hidden rounded-lg shadow-md aspect-square">
+                        <img src="WhatsApp Image 2025-05-12 at 19.28.01 (1).jpeg" alt="Gallery Image 3" class="w-full h-full object-cover hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/400x400/f97316/ffffff?text=Style+3'; this.onerror=null;">
+                    </div>
+                     <div class="overflow-hidden rounded-lg shadow-md aspect-square">
+                        <img src="WhatsApp Image 2025-05-12 at 19.45.31.jpeg" alt="Gallery Image 4" class="w-full h-full object-cover hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/400x400/ea580c/ffffff?text=Style+4'; this.onerror=null;">
+                    </div>
+                     </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-16 md:py-24 bg-gray-100 fade-in-section">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-orange-600">Contact Us</h2>
+                <div class="flex flex-col items-center md:flex-row md:justify-center gap-12">
+                    <div class="md:w-1/2 space-y-4 text-center md:text-left">
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Get in Touch</h3>
+                        <p class="text-gray-600 flex items-center justify-center md:justify-start">
+                            <svg class="w-5 h-5 mr-3 text-orange-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path></svg>
+                            123 Salon Street, Chandigarh, India
+                        </p>
+                        <p class="text-gray-600 flex items-center justify-center md:justify-start">
+                            <svg class="w-5 h-5 mr-3 text-orange-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.06-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path></svg>
+                            +91 987 654 3210
+                        </p>
+                         <p class="text-gray-600 flex items-center justify-center md:justify-start">
+                             <svg class="w-5 h-5 mr-3 text-orange-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"></path><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"></path></svg>
+                            info@katao.com
+                        </p>
+                         <h4 class="text-xl font-semibold text-gray-800 pt-4">Opening Hours</h4>
+                         <p class="text-gray-600">Mon - Sat: 9:00 AM - 7:00 PM</p>
+                         <p class="text-gray-600">Sunday: Closed</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-gray-300 py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-2xl font-bold text-orange-500 mb-4">कटाओ</p>
+            <p>&copy; <span id="current-year"></span> कटाओ Salon. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                // Check if the link is for the mobile menu itself before hiding
+                if (!link.closest('#mobile-menu')) return;
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Simple Fade-in Animation on Scroll
+        const sections = document.querySelectorAll('.fade-in-section');
+
+        const observerOptions = {
+            root: null, // relative to the viewport
+            rootMargin: '0px',
+            threshold: 0.1 // trigger when 10% of the element is visible
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Optional: stop observing once visible
+                    // observer.unobserve(entry.target);
+                } else {
+                    // Optional: remove class if you want fade-out effect when scrolling up
+                     entry.target.classList.remove('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        function openModal(id) {
+    document.getElementById(id).classList.remove('hidden');
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.add('hidden');
+  }
+
+    </script>
+
+</body>
+</html>

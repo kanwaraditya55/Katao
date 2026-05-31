@@ -1,0 +1,187 @@
+  /* Global reset and base font */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Body styling with background */
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* Gradient overlay on background image for better text visibility */
+            background: linear-gradient(rgba(255, 109, 0, 0.2), rgba(255, 109, 0, 0.5)),
+                        url('https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Header styling */
+        .header {
+            background-color: rgba(255, 109, 0, 0.9); /* Semi-transparent orange */
+            width: 100%;
+            padding: 25px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.2); /* Subtle shadow */
+            -webkit-backdrop-filter: blur(5px); /* Frosted glass effect for Safari */
+            backdrop-filter: blur(5px); /* Frosted glass effect */
+            position: relative;
+            padding-top: 40px; /* Space for logo */
+        }
+
+        /* Logo styling */
+        .logo {
+            font-size: 2.8em; /* Large font size for logo */
+            font-weight: 700; /* Bold font */
+            letter-spacing: 3px; /* Spacing between letters */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Noto Sans Devanagari', sans-serif; /* Specific font for Devanagari script */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2); /* Text shadow for depth */
+        }
+
+        /* Circular element for the logo's first letter */
+        .logo-circle {
+            background-color: white;
+            color: #FF6D00; /* Orange color for the letter */
+            border-radius: 50%; /* Makes it a circle */
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px; /* Space between circle and text */
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Subtle shadow for the circle */
+        }
+
+        /* Container for the sign-up form */
+        .signup-container {
+            background: rgba(255, 255, 255, 0.95); /* Slightly transparent white background */
+            padding: 40px 50px;
+            border-radius: 20px; /* Rounded corners */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); /* Prominent shadow for depth */
+            margin-top: 60px; /* Space from the header */
+            margin-bottom: 40px; /* Space from the footer/bottom */
+            width: 90%;
+            max-width: 500px; /* Max width for larger screens */
+            -webkit-backdrop-filter: blur(10px); /* Stronger blur for Safari */
+            backdrop-filter: blur(10px); /* Stronger blur for the container */
+            transform: translateY(0);
+            transition: transform 0.3s ease; /* Smooth transition for hover effect */
+            animation: fadeIn 0.8s ease-out; /* Fade-in animation on load */
+        }
+
+        .signup-container:hover {
+            transform: translateY(-5px); /* Slight lift on hover */
+        }
+
+        /* Heading inside the sign-up container */
+        .signup-container h2 {
+            color: #FF6D00; /* Orange color for heading */
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 1.6em; /* Slightly smaller than login */
+            letter-spacing: 1px;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+        }
+
+        /* Styling for input groups (label + input) */
+        .input-group {
+            margin-bottom: 25px; /* Space between input fields */
+            position: relative;
+        }
+
+        /* Input field styling */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="password"] {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #FFE0B2; /* Light orange border */
+            border-radius: 8px; /* Rounded corners for inputs */
+            font-size: 16px;
+            transition: all 0.3s ease; /* Smooth transition for focus */
+            background: rgba(255, 255, 255, 0.9); /* Slightly transparent input background */
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #FF6D00; /* Darker orange border on focus */
+            box-shadow: 0 0 10px rgba(255, 109, 0, 0.2); /* Glow effect on focus */
+        }
+
+        /* Sign-up button styling (also used for the anchor tag) */
+        .signup-btn {
+            background: linear-gradient(45deg, #FF6D00, #FF8500); /* Orange gradient */
+            color: white !important; /* Ensure text color is white for the link */
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease; /* Smooth transition for hover */
+            text-transform: uppercase; /* Uppercase text */
+            letter-spacing: 1px;
+            font-weight: 600; /* Bold font weight */
+            display: block; /* Make anchor behave like a block element */
+            text-decoration: none; /* Remove underline from link */
+            text-align: center; /* Center text within the button-link */
+        }
+
+        .signup-btn:hover {
+            background: linear-gradient(45deg, #FF8500, #FF6D00); /* Slightly different gradient on hover */
+            box-shadow: 0 5px 15px rgba(255, 109, 0, 0.3); /* Shadow on hover */
+        }
+
+        /* Styling for links (e.g., "Already have an account?") */
+        .links {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .links a {
+            color: #FF6D00; /* Orange color for links */
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .links a:hover {
+            color: #FF8500; /* Darker orange on hover */
+            text-decoration: underline;
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 600px) {
+            .signup-container {
+                padding: 30px 25px;
+                margin-top: 40px;
+            }
+            .logo {
+                font-size: 2.2em; /* Smaller logo on small screens */
+            }
+            .logo-circle {
+                width: 50px;
+                height: 50px;
+                margin-right: 10px;
+            }
+            .signup-container h2 {
+                font-size: 1.4em;
+            }
+        }
+
+        /* Fade-in animation keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }

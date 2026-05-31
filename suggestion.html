@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hair Consultation System</title>
+    <style>
+        .consultation-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            font-family: Arial, sans-serif;
+        }
+
+        .hair-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .hair-btn {
+            padding: 1rem;
+            background-color: #f5f5f5;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hair-btn:hover {
+            background-color: #ffd1e6;
+            border-color: #ff69b4;
+        }
+
+        .result-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #fff5f9;
+            border-radius: 8px;
+            display: none;
+        }
+
+        h2 {
+            color: #ff69b4;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="consultation-container">
+        <h1>Find Your Perfect Hairstyle</h1>
+        <p>Select your hair type:</p>
+        
+        <div class="hair-options">
+            <button class="hair-btn" data-type="fine">Fine Hair</button>
+            <button class="hair-btn" data-type="curly">Curly Hair</button>
+            <button class="hair-btn" data-type="wavy">Wavy Hair</button>
+            <button class="hair-btn" data-type="coily">Coily Hair</button>
+            <button class="hair-btn" data-type="straight">Straight Hair</button>
+            <button class="hair-btn" data-type="protective">Protective Style</button>
+        </div>
+
+        <div class="result-section" id="result">
+            <h2>Recommended Hairstyle</h2>
+            <p id="suggestion-text"></p>
+        </div>
+    </div>
+
+    <script>
+        const suggestions = {
+            fine: "Layered Bob Cut: Adds volume and movement to fine hair. Consider face-framing layers for extra dimension.",
+            curly: "Deva Cut: Enhances natural curl pattern. Ask for layered cuts to reduce bulk and maintain bounce.",
+            wavy: "Beach Waves: Long layers with texturized ends. Use sea salt spray for enhanced texture.",
+            coily: "Tapered Cut: Showcases tight coils beautifully. Consider a defined shape with gradual length changes.",
+            straight: "Blunt Cut: Sharp, straight-across cuts work great. Add subtle layers for movement.",
+            protective: "Box Braids: Protective style with low maintenance. Consider medium-length for easy styling."
+        };
+
+        document.querySelectorAll('.hair-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const hairType = button.dataset.type;
+                document.getElementById('suggestion-text').textContent = suggestions[hairType];
+                document.getElementById('result').style.display = 'block';
+                
+                // Reset all buttons
+                document.querySelectorAll('.hair-btn').forEach(btn => {
+                    btn.style.backgroundColor = '#f5f5f5';
+                    btn.style.borderColor = '#ddd';
+                });
+                
+                // Highlight selected button
+                button.style.backgroundColor = '#ff69b4';
+                button.style.borderColor = '#ff1493';
+                button.style.color = 'white';
+            });
+        });
+    </script>
+</body>
+</html>

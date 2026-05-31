@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Salon Appointment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/3.0.24/tailwind.min.css" integrity="sha512-YwYt+3WgL1E0+5zHA4lPwR+WLqzKxYw1+iEdK9u6gKx6Ue3t+0vXWv7L5t1R0p5Fv5t5Kx5Uv5uD+4w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1591600155502-c11841b5e70a?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); /* Replace with your image URL */
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: multiply;
+            background-color: rgba(255, 223, 0, 0.1); /* Slight orange tint */
+        }
+        .booking-button {
+            background-color: #f97316; /* Orange color */
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, background-color 0.3s;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .booking-button:hover {
+            background-color: #ed8936;
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .booking-button:active {
+            transform: translateY(0) scale(0.95);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.375rem;
+            border: 1px solid #d1d5db;
+            font-size: 1rem;
+            focus:outline-none;
+            focus:ring-2;
+            focus:ring-orange-500;
+            focus:border-transparent;
+            appearance: none; /* Remove default arrow for select */
+            background-color: white; /* Ensure background is white */
+        }
+      .form-group select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l4 4 4-4'%3E%3C/path%3E%3C/svg%3E");
+        background-position: right 0.5rem center;
+        background-size: 1rem;
+        background-repeat: no-repeat;
+        padding-right: 2.5rem; /* Make space for the arrow */
+      }
+      .form-group select:focus {
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23f97316' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l4 4 4-4'%3E%3C/path%3E%3C/svg%3E");
+      }
+
+        .form-group input::placeholder {
+            color: #9ca3af;
+        }
+
+        .radio-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .radio-group input[type="radio"] {
+            appearance: none;
+            width: 1rem;
+            height: 1rem;
+            border-radius: 50%;
+            border: 2px solid #d1d5db;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s ease-in-out;
+        }
+
+        .radio-group input[type="radio"]:checked {
+            border-color: #f97316;
+            background-color: #f97316;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3E%3Cpath d='M12 5c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: 0.75rem;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .radio-group input[type="radio"]:focus {
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+        }
+
+        .radio-group label {
+            font-weight: 500;
+            color: #4b5563;
+            cursor: pointer;
+        }
+
+        /* Style for animated time input */
+        #time-input-group {
+            position: relative;
+        }
+
+        #time-input-group input {
+            padding-right: 3rem; /* Make space for the icon */
+            transition: padding-right 0.3s ease; /* Smooth transition */
+        }
+
+        #time-input-group input:focus {
+            padding-right: 4rem; /* Expand padding on focus */
+        }
+
+        #time-input-group .time-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1.5rem;
+            height: 1.5rem;
+            pointer-events: none; /* Ensure icon doesn't interfere with input */
+            transition: right 0.3s ease; /* Smooth transition */
+            color: #9ca3af;
+        }
+
+        #time-input-group input:focus + .time-icon {
+            right: 1.5rem; /* Move icon further out on focus */
+            color: #f97316;
+        }
+
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 py-10">
+    <div class="container mx-auto px-6 bg-white rounded-lg shadow-md p-8" style="max-width: 80%; margin-top: 5rem;">
+        <h1 class="text-2xl font-bold text-orange-600 mb-6 text-center">Book an Appointment</h1>
+        <form id="booking-form" action="bookings.php" method="POST">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="Your Name" required>
+                <div id="name-error" class="text-red-500 text-sm mt-1" style="display: none;"></div>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" required>
+                <div id="phone-error" class="text-red-500 text-sm mt-1" style="display: none;"></div>
+            </div>
+            <div class="form-group">
+                <label for="salon">Salon:</label>
+                <select id="salon" name="salon" required>
+                    <option value="">Select a Salon</option>
+                </select>
+                <div id="salon-error" class="text-red-500 text-sm mt-1" style="display: none;"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="service">Service:</label>
+                 <select id="service" name="service" required>
+                    <option value="">Select a Service</option>
+                </select>
+                <div id="service-error" class="text-red-500 text-sm mt-1" style="display: none;"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Gender:</label>
+                <div class="radio-group">
+                    <input type="radio" id="male" name="gender" value="male" required>
+                    <label for="male">Male</label>
+                    <input type="radio" id="female" name="gender" value="female" required>
+                    <label for="female">Female</label>
+                </div>
+                <div id="gender-error" class="text-red-500 text-sm mt-1" style="display: none;"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Date:</label>
+                <input type="date" id="date" name="date" required>
+                 <div id="date-error" class="text-red-500 text-sm mt-1" style="display: none;"></div>
+            </div>
+            <div class="form-group" id="time-input-group">
+                <label for="time">Time:</label>
+                <input type="text" id="time" name="time" placeholder="Enter time or select from dropdown" required list="time-options">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="time-icon">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m-1.5 3h-15a2.25 2.25 0 0 1-2.25-2.25V6.75A2.25 2.25 0 0 1 2.25 4.5h15a2.25 2.25 0 0 1 2.25 2.25v6.75A2.25 2.25 0 0 1 17.25 15Z" />
+                </svg>
+                <datalist id="time-options">
+                    </datalist>
+                <div id="time-error" class="text-red-500 text-sm mt-1" style="display: none;"></div>
+            </div>
+
+            <button type="submit" class="booking-button w-full">Book Appointment</button>
+        </form>
+    </div>
+
+    <script>
+       const salons = [
+            { name: "Salon Name 1", address: "Address 1, Dharamshala, HP" },
+            { name: "Salon Name 2", address: "Address 2, Kangra, HP" },
+            { name: "Salon Name 3", address: "Address 3, McLeodGanj, HP" },
+            { name: "Salon Name 4", address: "Address 4, Bhagsu, HP" },
+            { name: "Salon Name 5", address: "Address 5, Sidhpur, HP" },
+            { name: "Salon Name 6", address: "Address 6, Dharamshala, HP" },
+        ];
+
+        const services = [
+            { name: "Haircut", price: 200 },
+            { name: "Hair Spa", price: 500 },
+            { name: "Facial", price: 400 },
+            { name: "Manicure", price: 300 },
+            { name: "Pedicure", price: 350 },
+            { name: "Beard Trim", price: 150 },
+        ];
+
+        const timeSlots = [
+            "10:00 AM", "11:00 AM", "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM",
+            "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM"
+        ];
+
+        const salonDropdown = document.getElementById("salon");
+        const serviceDropdown = document.getElementById("service");
+        const timeInput = document.getElementById("time");
+        const timeOptionsList = document.getElementById("time-options");
+        const bookingForm = document.getElementById("booking-form");
+
+        function populateDropdown(dropdown, options, valueKey = 'name') {
+            dropdown.innerHTML = '<option value="">Select an Option</option>';
+            options.forEach(option => {
+                const optionElement = document.createElement("option");
+                optionElement.value = option[valueKey];
+                optionElement.textContent = option.name;
+                dropdown.appendChild(optionElement);
+            });
+        }
+
+        function populateTimeOptions() {
+            timeSlots.forEach(time => {
+                const optionElement = document.createElement("option");
+                optionElement.value = time;
+                timeOptionsList.appendChild(optionElement);
+            });
+        }
+
+        window.onload = () => {
+            populateDropdown(salonDropdown, salons);
+            populateDropdown(serviceDropdown, services);
+            populateTimeOptions();
+        };
+
+       function validateForm() {
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const salon = document.getElementById("salon").value.trim();
+            const service = document.getElementById("service").value.trim();
+            const gender = document.querySelector('input[name="gender"]:checked');
+            const date = document.getElementById("date").value;
+            const time = document.getElementById("time").value.trim();
+
+            let isValid = true;
+
+            isValid = validateName(name) && isValid;
+            isValid = validateEmail(email) && isValid;
+            isValid = validatePhone(phone) && isValid;
+            isValid = validateSalon(salon) && isValid;
+            isValid = validateService(service) && isValid;
+            isValid = validateGender(gender) && isValid;
+            isValid = validateDate(date) && isValid;
+            isValid = validateTime(time) && isValid;
+
+            return isValid;
+        }
+
+        function displayErrorMessage(fieldId, message) {
+            const errorElement = document.getElementById(fieldId);
+            errorElement.textContent = message;
+            errorElement.style.display = "block";
+        }
+
+        function hideErrorMessage(fieldId) {
+            const errorElement = document.getElementById(fieldId);
+            errorElement.style.display = "none";
+            errorElement.textContent = "";
+        }
+
+        function validateName(name) {
+            if (!name) {
+                displayErrorMessage("name-error", "Name is required");
+                return false;
+            } else if (!/^[a-zA-Z\s]+$/.test(name)) {
+                displayErrorMessage("name-error", "Name must contain only letters and spaces");
+                return false;
+            } else {
+                hideErrorMessage("name-error");
+                return true;
+            }
+        }
+
+        function validateEmail(email) {
+            if (!email) {
+                displayErrorMessage("email-error", "Email is required");
+                return false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                displayErrorMessage("email-error", "Invalid email format");
+                return false;
+            } else {
+                hideErrorMessage("email-error");
+                return true;
+            }
+        }
+
+       function validatePhone(phone) {
+            if (!phone) {
+                displayErrorMessage("phone-error", "Phone number is required");
+                return false;
+            } else if (!/^\d{10}$/.test(phone)) {
+                displayErrorMessage("phone-error", "Invalid phone number format (10 digits required)");
+                return false;
+            } else {
+                hideErrorMessage("phone-error");
+                return true;
+            }
+        }
+
+        function validateSalon(salon) {
+            if (!salon) {
+                displayErrorMessage("salon-error", "Please select a salon");
+                return false;
+            } else {
+                hideErrorMessage("salon-error");
+                return true;
+            }
+        }
+
+        function validateService(service) {
+            if (!service) {
+                displayErrorMessage("service-error", "Please select a service");
+                return false;
+            } else {
+                hideErrorMessage("service-error");
+                return true;
+            }
+        }
+
+        function validateGender(gender) {
+            if (!gender) {
+                displayErrorMessage("gender-error", "Please select your gender");
+                return false;
+            } else {
+                hideErrorMessage("gender-error");
+                return true;
+            }
+        }
+
+        function validateDate(date) {
+            if (!date) {
+                displayErrorMessage("date-error", "Please select a date");
+                return false;
+            }
+             else if (new Date(date) < new Date()) {
+                displayErrorMessage("date-error", "Date cannot be in the past");
+                return false;
+            }
+            else{
+                hideErrorMessage("date-error");
+                return true;
+            }
+        }
+
+        function validateTime(time) {
+            if (!time) {
+                displayErrorMessage("time-error", "Please select a time");
+                return false;
+            } else {
+                hideErrorMessage("time-error");
+                return true;
+            }
+        }
+
+    </script>
+</body>
+</html>

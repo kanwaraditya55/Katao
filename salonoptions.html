@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salons in Dharamshala, HP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles if needed */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+        .booking-button {
+            background-color: #f97316; /* Orange color */
+            color: white;
+            font-weight: 600;  /* Make font bold */
+            padding: 0.75rem 1.5rem; /* py-3 px-6 */
+            border-radius: 0.375rem; /* rounded-md */
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out, background-color 0.3s;
+            cursor: pointer;
+            display: inline-flex; /* Use inline-flex for better alignment */
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+        }
+
+        .booking-button:hover {
+            background-color: #ed8936;  /* Darker orange on hover */
+            transform: translateY(-2px) scale(1.05); /* Slight lift and scale on hover */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3); /* Increased shadow on hover*/
+        }
+
+        .booking-button:active{
+           transform: translateY(0) scale(0.95);
+           box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="text-2xl font-bold text-orange-600">कटाओ</a>
+            <div class="hidden md:flex space-x-6">
+                <a href="homepage.html" class="text-gray-700 font-semibold hover:text-orange-500 transition duration-300 px-3 py-2 rounded-md hover:bg-orange-50/20">Home</a>
+                <a href="#salons" class="text-gray-700 font-semibold hover:text-orange-500 transition duration-300 px-3 py-2 rounded-md hover:bg-orange-50/20">Salons</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="md:hidden hidden bg-white py-2">
+            <a href="/" class="block px-6 py-2 text-gray-600 hover:bg-orange-50 hover:text-orange-500 transition duration-300">Home</a>
+            <a href="#salons" class="block px-6 py-2 text-gray-600 hover:bg-orange-50 hover:text-orange-500 transition duration-300">Salons</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-10">
+        <section class="mb-12 text-center">
+            <h1 class="text-3xl font-bold text-orange-600 mb-4">Salons in Dharamshala, HP</h1>
+            <p class="text-gray-600">Discover the best salons in your area.</p>
+             <div class="mt-4 flex justify-center">
+                <select id="location-dropdown" class="w-full md:w-1/2 px-4 py-2 border border-gray-300 rounded-md focus:ring-orange-500 focus:border-orange-500">
+                    <option value="">Select a location</option>
+                    <option value="all">Show All</option>
+                    <option value="Dharamshala">Dharamshala</option>
+                    <option value="Kangra">Kangra</option>
+                    <option value="McLeodGanj">McLeodGanj</option>
+                    <option value="Bhagsu">Bhagsu</option>
+                    <option value="Sidhpur">Sidhpur</option>
+                </select>
+                <button id="search-button" class="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-6 rounded-md ml-2 transition duration-300">Search</button>
+            </div>
+        </section>
+
+        <section id="salons" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            </section>
+    </main>
+
+    <footer class="bg-gray-200 text-gray-700 py-8 mt-12">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; <span id="current-year"></span> कटाओ Salon. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!link.closest('#mobile-menu')) return;
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        }
+
+
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        const salonsSection = document.getElementById('salons');
+        const locationDropdown = document.getElementById('location-dropdown');
+        const searchButton = document.getElementById('search-button');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        function createSalonCard(salon) {
+            const salonCard = document.createElement('div');
+            salonCard.className = "bg-white rounded-lg shadow-md p-6 flex flex-col transition duration-300 hover:shadow-lg fade-in-section";
+
+            const image = document.createElement('img');
+            image.src = salon.image;
+            image.alt = salon.name;
+            image.className = "w-full h-48 object-cover rounded-md mb-4";
+             image.onerror = () => {
+                image.src = `https://placehold.co/400x300/${generateRandomColor()}/ffffff?text=${encodeURIComponent(salon.name)}`;
+            };
+
+            const name = document.createElement('h3');
+            name.className = "text-xl font-semibold mb-2 text-orange-600";
+            name.textContent = salon.name;
+
+            const address = document.createElement('p');
+            address.className = "text-gray-600 mb-2";
+            address.textContent = `Address: ${salon.address}`;
+
+            const contact = document.createElement('p');
+            contact.className = "text-gray-600 mb-2";
+            contact.textContent = `Contact: ${salon.contact}`;
+
+            const reviews = document.createElement('p');
+            reviews.className = "text-gray-700 mb-4";
+            reviews.textContent = `Reviews: ${salon.reviews} ⭐`;
+
+            const bookingButton = document.createElement('a');
+            bookingButton.href = "bookingspage.html"; // Points to the desired HTML file
+            bookingButton.textContent = "Book Now";
+            bookingButton.className = "booking-button";
+
+            salonCard.appendChild(image);
+            salonCard.appendChild(name);
+            salonCard.appendChild(address);
+            salonCard.appendChild(contact);
+            salonCard.appendChild(reviews);
+            salonCard.appendChild(bookingButton);
+
+            observer.observe(salonCard);
+            return salonCard;
+        }
+
+         function generateRandomColor() {
+            return Math.floor(Math.random() * 16777215).toString(16);
+        }
+
+        const salonsData = [
+            {
+                name: "Salon Name 1",
+                address: "Address 1, Dharamshala, HP",
+                contact: "+91 1234567890",
+                reviews: 4.5,
+                image: "https://placehold.co/400x300/f97316/ffffff?text=Salon+1",
+                bookingUrl: "https://example.com/book1",
+            },
+            {
+                name: "Salon Name 2",
+                address: "Address 2, Kangra, HP",
+                contact: "+91 9876543210",
+                reviews: 4.8,
+                image: "https://placehold.co/400x300/f97316/ffffff?text=Salon+2",
+                bookingUrl: "https://example.com/book2",
+            },
+            {
+                name: "Salon Name 3",
+                address: "Address 3, McLeodGanj, HP",
+                contact: "+91 8765432190",
+                reviews: 4.2,
+                image: "https://placehold.co/400x300/f97316/ffffff?text=Salon+3",
+                bookingUrl: "https://example.com/book3",
+            },
+             {
+                name: "Salon Name 4",
+                address: "Address 4, Bhagsu, HP",
+                contact: "+91 7896543210",
+                reviews: 4.6,
+                image: "https://placehold.co/400x300/f97316/ffffff?text=Salon+4",
+                bookingUrl: "https://example.com/book4",
+            },
+            {
+                name: "Salon Name 5",
+                address: "Address 5, Sidhpur, HP",
+                contact: "+91 6789543210",
+                reviews: 4.9,
+                image: "https://placehold.co/400x300/f97316/ffffff?text=Salon+5",
+                bookingUrl: "https://example.com/book5",
+            },
+            {
+                name: "Salon Name 6",
+                address: "Address 6, Dharamshala, HP",
+                contact: "+91 5678943210",
+                reviews: 4.0,
+                image: "https://placehold.co/400x300/f97316/ffffff?text=Salon+6",
+                bookingUrl: "https://example.com/book6",
+            },
+        ];
+
+        function displaySalons(location) {
+            salonsSection.innerHTML = '';
+            let filteredSalons = [];
+
+            if (location === "all") {
+                filteredSalons = salonsData;
+            } else {
+                filteredSalons = salonsData.filter(salon =>
+                    salon.address.toLowerCase().includes(location.toLowerCase())
+                );
+            }
+
+            if (filteredSalons.length === 0) {
+                salonsSection.innerHTML = `<p class="text-gray-500 text-center">No salons found in ${location}.</p>`;
+            } else {
+                filteredSalons.forEach(salon => {
+                    const salonCard = createSalonCard(salon);
+                    salonsSection.appendChild(salonCard);
+                });
+            }
+        }
+
+        searchButton.addEventListener('click', () => {
+            const location = locationDropdown.value.trim();
+            if (location) {
+                displaySalons(location);
+            } else {
+                alert('Please select a location.');
+            }
+        });
+
+        window.onload = () => {
+            displaySalons('Dharamshala');
+        };
+    </script>
+</body>
+</html>
